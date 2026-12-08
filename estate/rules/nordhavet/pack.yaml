@@ -1,0 +1,65 @@
+# Nordhavet Energy's own rules, run beside the built-in library: what its
+# registers in masters/ say a delivery must agree with. This file declares the
+# pack, its parameters, its datasets and its lookups; the rules are in the
+# files beside it, one a subject. Every name and value is made up.
+pack: nordhavet
+title: Deliveries to Nordhavet Energy agree with its registers
+version: '2026.03'
+formats: [las, dlis, sgz, shapefile, grdecl]
+
+parameters:
+  kb_tolerance:
+    default: 0.5
+    description: How far a log's kelly bushing may be from the well master, in metres
+  min_porosity:
+    default: 0.05
+    description: The lowest porosity a model of a Nordhavet field holds, as a fraction
+  max_porosity:
+    default: 0.35
+    description: The highest porosity a model of a Nordhavet field holds, as a fraction
+
+datasets:
+  wells:
+    file: masters/wells.csv
+    description: >-
+      The well master, one row a well. scripts/fetch_wells.py refreshes it from
+      the well register's API when WELLS_API_URL is set, and leaves it as it is
+      otherwise.
+    key: UWI
+    fetch:
+      run: [python, scripts/fetch_wells.py]
+      timeout: 120
+      env: [WELLS_API_URL, WELLS_API_TOKEN]
+  licences:
+    file: masters/licences.ndjson
+    description: The licence register, one licence a line
+    key: LICENCE
+  surveys:
+    file: masters/surveys.csv
+    description: The seismic survey register
+    key: SURVEY
+  companies:
+    file: masters/companies.tsv
+    description: The operator, its partners, and the service companies it has approved
+    key: NAME
+  fields:
+    file: masters/fields.json
+    description: The fields Nordhavet operates
+    key: FIELD
+  curves:
+    file: masters/curves.csv
+    description: The curve dictionary
+    key: MNEMONIC
+
+lookups:
+  well:
+    dataset: wells
+    description: >-
+      A log's or a pass's well: by its UWI, else by its name in its field,
+      else by the well a DLIS ORIGIN names. A plugged well is not one.
+    find_by:
+      - UWI = $header.well.UWI
+      - WELL_NAME = $header.well.WELL and FIELD = $header.well.FLD
+      - "WELL_NAME = $header.ORIGIN.`WELL-NAME`"
+    where: STATUS != "PLUGGED"
+    ignore_separators: true

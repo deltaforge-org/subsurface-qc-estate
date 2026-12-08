@@ -1,0 +1,29 @@
+# Nordhavet's QC service: ssqc serve --config estate/service/service.yaml,
+# from the root of this repository. Every key is in docs/service.md.
+
+listen: 0.0.0.0:8080
+
+# The estate's rules, read and validated when the service starts. A reload
+# (POST /v1/rules/reload) runs rules_update first: a pull of this repository,
+# so a merged change to the rules or the registers is served once it is sound.
+rules: [estate/rules]
+rules_update:
+  run: [git, pull, --ff-only]
+  timeout: 120
+
+# The deliveries a check may read. On Azure, the storage the deliveries land
+# in: abfss://deliveries@<account>.dfs.core.windows.net/incoming/
+roots: [estate/deliveries]
+
+# The callers' tokens, from the environment (a container platform's secret).
+auth:
+  tokens_env: QC_TOKENS
+
+# Refresh the well master before each check: scripts/fetch_wells.py ends at
+# once when the register's API says nothing has changed, and does nothing when
+# WELLS_API_URL is not set.
+fetch: true
+
+max_runs: 2
+queue_seconds: 30
+run_seconds: 1800

@@ -1,0 +1,89 @@
+{
+  "cube/isbre_near.sgz": {
+    "verdict": "valid",
+    "rules": {
+      "nordhavet.seismic.survey": "pass"
+    }
+  },
+  "logs/NH-21.las": {
+    "verdict": "valid",
+    "rules": {
+      "nordhavet.curves.depth_in_metres": "pass",
+      "nordhavet.curves.known": "pass",
+      "nordhavet.field.registered": "pass",
+      "nordhavet.well.depth": "pass",
+      "nordhavet.well.elevation": "pass",
+      "nordhavet.well.field": "pass",
+      "nordhavet.well.known": "pass",
+      "nordhavet.well.logged_after_spud": "pass",
+      "nordhavet.well.operator": "pass",
+      "nordhavet.well.service_company": "pass"
+    }
+  },
+  "logs/NH-22.las": {
+    "verdict": "warnings",
+    "rules": {
+      "nordhavet.curves.depth_in_metres": "pass",
+      "nordhavet.curves.known": "pass",
+      "nordhavet.field.registered": "pass",
+      "nordhavet.well.depth": "pass",
+      "nordhavet.well.elevation": "fail",
+      "nordhavet.well.field": "pass",
+      "nordhavet.well.known": "pass",
+      "nordhavet.well.logged_after_spud": "fail",
+      "nordhavet.well.operator": "pass",
+      "nordhavet.well.service_company": "fail"
+    }
+  },
+  "logs/NH-31.las": {
+    "verdict": "errors",
+    "rules": {
+      "nordhavet.curves.depth_in_metres": "pass",
+      "nordhavet.curves.known": "pass",
+      "nordhavet.field.registered": "pass",
+      "nordhavet.well.depth": "not_applicable",
+      "nordhavet.well.elevation": "not_applicable",
+      "nordhavet.well.field": "not_applicable",
+      "nordhavet.well.known": "fail",
+      "nordhavet.well.logged_after_spud": "not_applicable",
+      "nordhavet.well.operator": "not_applicable",
+      "nordhavet.well.service_company": "pass"
+    }
+  },
+  "logs/late/NH-30.las": {
+    "verdict": "errors",
+    "rules": {
+      "nordhavet.curves.depth_in_metres": "pass",
+      "nordhavet.curves.known": "fail",
+      "nordhavet.field.registered": "pass",
+      "nordhavet.well.depth": "fail",
+      "nordhavet.well.elevation": "pass",
+      "nordhavet.well.field": "pass",
+      "nordhavet.well.known": "pass",
+      "nordhavet.well.logged_after_spud": "pass",
+      "nordhavet.well.operator": "fail",
+      "nordhavet.well.service_company": "pass"
+    }
+  },
+  "outlines/licences.shp": {
+    "verdict": "errors",
+    "rules": {
+      "nordhavet.licences.active": "fail",
+      "nordhavet.licences.holder": "pass"
+    }
+  },
+  "passes/NH-21_run2.dlis": {
+    "verdict": "warnings",
+    "rules": {
+      "nordhavet.well.field": "fail",
+      "nordhavet.well.known": "pass",
+      "nordhavet.well.operator": "pass"
+    }
+  },
+  "properties/isbre_props.grdecl": {
+    "verdict": "valid",
+    "rules": {
+      "nordhavet.model.porosity": "pass"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+# Logs and passes against the well master and the registers beside it.
+pack: nordhavet
+group: wells
+rules:
+  - id: nordhavet.well.known
+    title: The well is an active well of the well master
+    severity: error
+    category: business
+    dimension: consistency
+    formats: [las, dlis]
+    remediation: Correct the UWI or the well name, or have the well added to the well master
+    check: { kind: lookup_found, lookup: well }
+
+  - id: nordhavet.well.field
+    title: The field is the well's field in the well master
+    severity: warning
+    category: business
+    dimension: consistency
+    formats: [las, dlis]
+    check:
+      kind: assert
+      that: "coalesce($header.well.FLD, $header.ORIGIN.`FIELD-NAME`) = $lookup.well.FIELD"
+
+  - id: nordhavet.well.operator
+    title: The company is the well's operator in the well master
+    severity: warning
+    category: business
+    dimension: consistency
+    formats: [las, dlis]
+    check:
+      kind: assert
+      that: 'coalesce($header.well.COMP, $header.ORIGIN.COMPANY) = $lookup.well.OPERATOR'
+
+  - id: nordhavet.well.elevation
+    title: The kelly bushing is where the well master says
+    severity: warning
+    category: business
+    dimension: accuracy
+    formats: [las]
+    when: 'not empty($header.parameter.EKB)'
+    check:
+      kind: assert
+      that: 'abs(metres($header.parameter.EKB, $unit.parameter.EKB) - $lookup.well.KB_M) <= $param.kb_tolerance'
+
+  - id: nordhavet.well.depth
+    title: The log stops above the well's total depth
+    severity: error
+    category: business
+    dimension: consistency
+    formats: [las]
+    check:
+      kind: assert
+      that: 'metres($header.well.STOP, $unit.well.STOP) <= $lookup.well.TD_M'
+
+  - id: nordhavet.well.logged_after_spud
+    title: The log was run after the well was spudded
+    severity: warning
+    category: business
+    dimension: consistency
+    formats: [las]
+    when: 'not empty($header.well.DATE)'
+    check:
+      kind: assert
+      that: 'date($header.well.DATE) >= date($lookup.well.SPUD)'
+
+  - id: nordhavet.well.service_company
+    title: The service company is one Nordhavet has approved
+    severity: warning
+    category: business
+    dimension: validity
+    formats: [las]
+    check:
+      kind: header_field_in
+      field: { section: well, name: SRVC }
+      dataset: { name: companies, column: NAME, where: 'ROLE = "SERVICE" and APPROVED = "Y"' }
+
+  - id: nordhavet.field.registered
+    title: The field is one Nordhavet operates
+    severity: info
+    category: business
+    dimension: validity
+    formats: [las]
+    check: { kind: header_field_in, field: { section: well, name: FLD }, dataset: fields.FIELD }
+
+  - id: nordhavet.curves.known
+    title: Every curve is in the curve dictionary
+    severity: warning
+    category: data
+    dimension: conformity
+    formats: [las]
+    check: { kind: columns_allowed, dataset: curves.MNEMONIC }
+
+  - id: nordhavet.curves.depth_in_metres
+    title: The depth curve is in metres
+    severity: info
+    category: header
+    dimension: conformity
+    formats: [las]
+    check: { kind: assert, that: '$unit.curve.DEPT = "M"' }

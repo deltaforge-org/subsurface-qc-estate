@@ -1,0 +1,26 @@
+# Licence outlines against the licence register and the company register.
+pack: nordhavet
+group: licences
+rules:
+  - id: nordhavet.licences.active
+    title: Every outline is of a licence the register holds as active
+    severity: error
+    category: business
+    dimension: validity
+    formats: [shapefile]
+    remediation: Leave relinquished licences out of the delivery, or have the register corrected
+    check:
+      kind: value_in
+      columns: [LICENCE]
+      dataset: { name: licences, column: LICENCE, where: 'STATUS = "ACTIVE"' }
+
+  - id: nordhavet.licences.holder
+    title: Every licence holder is the operator or a partner
+    severity: warning
+    category: business
+    dimension: validity
+    formats: [shapefile]
+    check:
+      kind: value_in
+      columns: [HOLDER]
+      dataset: { name: companies, column: NAME, where: 'ROLE != "SERVICE"' }

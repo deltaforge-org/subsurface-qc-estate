@@ -1,0 +1,17 @@
+# Seismic volumes against the survey register. An SGZ file has no header view,
+# so the file's name says which survey it is of.
+pack: nordhavet
+group: seismic
+rules:
+  - id: nordhavet.seismic.survey
+    title: A volume is named for a 3D survey of the register, and its stack
+    severity: error
+    category: naming
+    dimension: conformity
+    formats: [sgz]
+    remediation: Name the volume <survey>_<stack>.sgz, the survey as the register writes it
+    check:
+      kind: file_name_matches
+      pattern: '^(?P<survey>[a-z]+)_(?P<stack>near|mid|far|full)\.sgz$'
+      captures:
+        survey: { dataset: { name: surveys, column: SURVEY, where: 'TYPE = "3D"' } }

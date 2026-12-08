@@ -1,0 +1,7 @@
+MNEMONIC,UNIT,DESCRIPTION
+DEPT,M,Measured depth
+GR,GAPI,Gamma ray
+RHOB,G/C3,Bulk density
+NPHI,V/V,Neutron porosity
+DT,US/F,Compressional slowness
+RT,OHMM,True resistivity

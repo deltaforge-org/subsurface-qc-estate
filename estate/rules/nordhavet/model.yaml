@@ -1,0 +1,11 @@
+# Reservoir model properties against what Nordhavet's fields hold.
+pack: nordhavet
+group: model
+rules:
+  - id: nordhavet.model.porosity
+    title: Every porosity is within what a Nordhavet field holds
+    severity: warning
+    category: data
+    dimension: accuracy
+    formats: [grdecl]
+    check: { kind: value_range, columns: [PORO], min: '${min_porosity}', max: '${max_porosity}' }
